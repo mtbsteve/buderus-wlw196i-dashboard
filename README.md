@@ -10,7 +10,7 @@ Die Daten kommen über [EMS-ESP](https://emsesp.org) per MQTT in Home Assistant.
 
 | Ansicht | Inhalt |
 |---|---|
-| **Übersicht** | Links: Thermostate HK1/HK2 nebeneinander, darunter 24-h-Verläufe (Temperaturen: Außen, Vorlauf HK1/HK2, Rücklauf, Warmwasser; Leistung: Stromaufnahme und Heizleistung; Betrieb). Rechts: Heute, Status, Temperaturen, Warmwasserspeicher |
+| **Übersicht** | Links: Thermostate HK1/HK2 nebeneinander, darunter 24-h-Verläufe (Temperaturen: Außen, Vorlauf HK1/HK2, Rücklauf, Warmwasser; Leistung: Stromaufnahme und Heizleistung; Betrieb mit je einer Zeile für Verdichter, Heizen, Warmwasser, Abtauen, Aus und Alarm). Rechts: Heute, Status, Temperaturen, Warmwasserspeicher |
 | **Anlage** | Animiertes Anlagenschema, siehe unten |
 | **Energie** | JAZ, Tages-COP, Strom und Wärme pro Tag und Monat (Statistik-Diagramme) |
 | **Technik** | Kältekreis-Temperaturen und -Drücke, Verdichter, Hydraulik, Mischer HK2, Zusatzheizer, Fehlercodes |
@@ -31,7 +31,8 @@ Die Ansicht **Anlage** ist eine `picture-elements`-Karte. Sie zeigt die Hydrauli
 - **Warmwasserspeicher:** 400 Liter mit Wendel, Solltemperatur und TW1.
 - **Heizkreis 1 (Heizkörper, ungemischt):** Raum-Soll, Vorlauf Soll und Vorlauf Ist.
 - **Heizkreis 2 (Fußboden, gemischt):** Raumtemperatur, Luftfeuchte, Mischerstellung, Vorlauf Soll und Vorlauf Ist.
-- **HEMS-Leistungssteuerung:** Box mit PV-Überschuss (SG-Ready, Eingang 4 `boiler_hpin4`), PV max. Verdichterleistung (`boiler_pvmaxcomp`) und Peak-Modus (EVU-Sperre, Eingang 1 `boiler_hpin1`), per EMS-Bus mit der Inneneinheit verbunden.
+- **Rücklauf:** „RL HK1+2“ unter der Rücklaufleitung. EMS-ESP misst nur den gemeinsamen Rücklauf beider Heizkreise (`boiler_rettemp`).
+- **HEMS-Leistungssteuerung:** Box mit PV-Überschuss (SG-Ready, Eingang 4 `boiler_hpin4`), PV max. Verdichterleistung (`boiler_pvmaxcomp`) und Peak-Modus (EVU-Sperre, Eingang 1 `boiler_hpin1`), per EMS-Bus mit der Inneneinheit verbunden. Bei „On“ wird SG-Ready grün und die EVU-Sperre rot umrandet.
 
 Animierte Leitungen zeigen, wo gerade Wasser fließt:
 
@@ -50,7 +51,8 @@ Das Schema passt sich dem hellen und dem dunklen Design an. Die Wertefelder wach
 dashboards/waermepumpe.yaml    Dashboard (YAML-Modus), alle Ansichten (zwei davon auskommentiert)
 packages/waermepumpe.yaml      Template-Sensoren: Betriebszustand (deutsch), COP aktuell/heute,
                                JAZ, Spreizung, Heizleistung in W, Stromkosten heute,
-                               Verdichter läuft, Abtauen
+                               Verdichter läuft, Abtauen, je ein Ein/Aus-Sensor pro
+                               Betriebszustand (Heizen, Warmwasser, Aus, Verdichter-Alarm)
 www/waermepumpe/schema.svg     Hintergrund des Anlagenschemas (viewBox 1800 × 1060)
 www/waermepumpe/flow-*.svg     animierte Fluss-Overlays (Primärkreis, Puffer, Warmwasser, HK1, HK2)
 www/waermepumpe/fan.svg        drehender Ventilator

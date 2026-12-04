@@ -97,6 +97,32 @@ template:
         icon: mdi:fan
         state: "{{ states('sensor.boiler_hpcompspd')|float(0) > 0 }}"
         availability: "{{ has_value('sensor.boiler_hpcompspd') }}"
+      # Je Betriebszustand ein Ein/Aus-Sensor, damit das Diagramm "Betrieb"
+      # eine feste Zeile pro Zustand zeigt (HA vergibt Zustandsfarben sonst je Zeitraum neu).
+      - name: "WP Heizen"
+        unique_id: wp_heizen
+        default_entity_id: binary_sensor.wp_heizen
+        icon: mdi:radiator
+        state: "{{ is_state('sensor.wp_betriebszustand', 'Heizen') }}"
+        availability: "{{ has_value('sensor.wp_betriebszustand') }}"
+      - name: "WP Warmwasser"
+        unique_id: wp_warmwasser
+        default_entity_id: binary_sensor.wp_warmwasser
+        icon: mdi:water-boiler
+        state: "{{ is_state('sensor.wp_betriebszustand', 'Warmwasser') }}"
+        availability: "{{ has_value('sensor.wp_betriebszustand') }}"
+      - name: "WP Aus"
+        unique_id: wp_aus
+        default_entity_id: binary_sensor.wp_aus
+        icon: mdi:power-off
+        state: "{{ is_state('sensor.wp_betriebszustand', 'Aus') }}"
+        availability: "{{ has_value('sensor.wp_betriebszustand') }}"
+      - name: "WP Verdichter-Alarm"
+        unique_id: wp_verdichter_alarm
+        default_entity_id: binary_sensor.wp_verdichter_alarm
+        icon: mdi:alert
+        state: "{{ is_state('sensor.wp_betriebszustand', 'Verdichter-Alarm') }}"
+        availability: "{{ has_value('sensor.wp_betriebszustand') }}"
       - name: "WP Abtauen"
         unique_id: wp_abtauen
         default_entity_id: binary_sensor.wp_abtauen

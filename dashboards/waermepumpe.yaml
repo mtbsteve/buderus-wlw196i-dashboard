@@ -64,12 +64,18 @@ views:
             grid_options:
               columns: full
             entities:
-              - entity: sensor.wp_betriebszustand
-                name: Betrieb
               - entity: binary_sensor.wp_verdichter_laeuft
                 name: Verdichter
-              - entity: binary_sensor.boiler_wwcharging
-                name: WW-Ladung
+              - entity: binary_sensor.wp_heizen
+                name: Heizen
+              - entity: binary_sensor.wp_warmwasser
+                name: Warmwasser
+              - entity: binary_sensor.wp_abtauen
+                name: Abtauen
+              - entity: binary_sensor.wp_aus
+                name: Aus
+              - entity: binary_sensor.wp_verdichter_alarm
+                name: Alarm
 
       # Rechte Seite: Heute, Status, Temperaturen
       - type: grid
@@ -175,7 +181,7 @@ views:
     type: panel
     cards:
       - type: picture-elements
-        image: /local/waermepumpe/schema.svg?v=7
+        image: /local/waermepumpe/schema.svg?v=8
         elements:
           # ── Animationen ──
           - type: conditional
@@ -356,19 +362,52 @@ views:
             prefix: "VL Ist "
             style: {left: 91.111%, top: 38.679%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "2px solid #e0533d", white-space: nowrap}
 
-          # ── HEMS-Leistungssteuerung (unten rechts): SG-Ready = Eingang 4, EVU-Sperre = Eingang 1 ──
+          # Rücklauf: EMS-ESP misst nur den gemeinsamen Rücklauf beider Heizkreise (rettemp)
           - type: state-label
-            entity: binary_sensor.boiler_hpin4
-            prefix: "PV-Überschuss (SG-Ready) "
-            style: {left: 85.000%, top: 78.302%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "1px solid var(--divider-color)", white-space: nowrap}
+            entity: sensor.boiler_rettemp
+            prefix: "RL HK1+2 "
+            style: {left: 81.667%, top: 69.340%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "2px solid #3b82f6", white-space: nowrap}
+          # ── HEMS-Leistungssteuerung (unten rechts): SG-Ready = Eingang 4, EVU-Sperre = Eingang 1 ──
+          - type: conditional
+            conditions:
+              - entity: binary_sensor.boiler_hpin4
+                state_not: "on"
+            elements:
+              - type: state-label
+                entity: binary_sensor.boiler_hpin4
+                prefix: "PV-Überschuss (SG-Ready) "
+                style: {left: 85.000%, top: 81.132%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "1px solid var(--divider-color)", white-space: nowrap}
+          - type: conditional
+            conditions:
+              - entity: binary_sensor.boiler_hpin4
+                state: "on"
+            elements:
+              - type: state-label
+                entity: binary_sensor.boiler_hpin4
+                prefix: "PV-Überschuss (SG-Ready) "
+                style: {left: 85.000%, top: 81.132%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "3px solid #2e9e4f", font-weight: 700, white-space: nowrap}
           - type: state-label
             entity: number.boiler_pvmaxcomp
             prefix: "PV max. Verdichter "
-            style: {left: 85.000%, top: 83.019%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "1px solid var(--divider-color)", white-space: nowrap}
-          - type: state-label
-            entity: binary_sensor.boiler_hpin1
-            prefix: "Peak (EVU-Sperre) "
-            style: {left: 85.000%, top: 87.736%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "1px solid var(--divider-color)", white-space: nowrap}
+            style: {left: 85.000%, top: 85.849%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "1px solid var(--divider-color)", white-space: nowrap}
+          - type: conditional
+            conditions:
+              - entity: binary_sensor.boiler_hpin1
+                state_not: "on"
+            elements:
+              - type: state-label
+                entity: binary_sensor.boiler_hpin1
+                prefix: "Peak (EVU-Sperre) "
+                style: {left: 85.000%, top: 90.566%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "1px solid var(--divider-color)", white-space: nowrap}
+          - type: conditional
+            conditions:
+              - entity: binary_sensor.boiler_hpin1
+                state: "on"
+            elements:
+              - type: state-label
+                entity: binary_sensor.boiler_hpin1
+                prefix: "Peak (EVU-Sperre) "
+                style: {left: 85.000%, top: 90.566%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "3px solid #e0533d", font-weight: 700, white-space: nowrap}
 
   # Deaktiviert (zum Aktivieren die Kommentarzeichen „# “ vor den folgenden Zeilen entfernen):
 #   # ───────────────────────────── Warmwasser ─────────────────────────────
