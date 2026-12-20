@@ -2,176 +2,6 @@
 # Kennzahlen (COP, JAZ, Spreizung …) kommen aus packages/waermepumpe.yaml
 title: Wärmepumpe
 views:
-  # ───────────────────────────── Übersicht ─────────────────────────────
-  - title: Übersicht
-    path: uebersicht
-    icon: mdi:heat-pump
-    type: sections
-    max_columns: 3
-    sections:
-      # Linke Seite (2 Spalten breit): Thermostate nebeneinander, darunter die 24-h-Verläufe
-      - type: grid
-        column_span: 2
-        cards:
-          - type: heading
-            heading: Heizkreise
-            icon: mdi:radiator
-          - type: thermostat
-            entity: climate.thermostat_hc1
-            name: HK1 Heizkörper
-            grid_options:
-              columns: 12
-          - type: thermostat
-            entity: climate.thermostat_hc2
-            name: HK2 Fußboden
-            grid_options:
-              columns: 12
-          - type: heading
-            heading: Verlauf 24 h
-            icon: mdi:chart-line
-          # HK1 ist ungemischt: Vorlauf = Vorlauf hinter dem Puffer (curflowtemp).
-          # Rücklauf = gemeinsamer Rücklauf beider Heizkreise (rettemp);
-          # für HK2 gibt es keinen eigenen Rücklauffühler.
-          - type: history-graph
-            title: Temperaturen
-            hours_to_show: 24
-            grid_options:
-              columns: full
-            entities:
-              - entity: sensor.boiler_outdoortemp
-                name: Außen
-              - entity: sensor.boiler_curflowtemp
-                name: Vorlauf HK1
-              - entity: sensor.mixer_hc2_flowtemphc
-                name: Vorlauf HK2
-              - entity: sensor.boiler_rettemp
-                name: Rücklauf HK1 + HK2
-              - entity: sensor.boiler_wwcurtemp2
-                name: Warmwasser
-          - type: history-graph
-            title: Leistung
-            hours_to_show: 24
-            grid_options:
-              columns: full
-            entities:
-              - entity: sensor.boiler_hpcurrpower
-                name: Stromaufnahme
-              - entity: sensor.wp_heizleistung
-                name: Heizleistung
-          - type: history-graph
-            title: Betrieb
-            hours_to_show: 24
-            grid_options:
-              columns: full
-            entities:
-              - entity: binary_sensor.wp_verdichter_laeuft
-                name: Verdichter
-              - entity: binary_sensor.wp_heizen
-                name: Heizen
-              - entity: binary_sensor.wp_warmwasser
-                name: Warmwasser
-              - entity: binary_sensor.wp_abtauen
-                name: Abtauen
-              - entity: binary_sensor.wp_aus
-                name: Aus
-              - entity: binary_sensor.wp_verdichter_alarm
-                name: Alarm
-
-      # Rechte Seite: Heute, Status, Temperaturen
-      - type: grid
-        cards:
-          - type: heading
-            heading: Heute
-            icon: mdi:calendar-today
-          - type: tile
-            entity: sensor.wpconstotal24_2
-            name: Strom
-            icon: mdi:flash
-          - type: tile
-            entity: sensor.wpsupptotal24
-            name: Wärme
-            icon: mdi:fire
-          - type: tile
-            entity: sensor.wp_cop_heute
-            name: COP heute
-          - type: tile
-            entity: sensor.wp_stromkosten_heute
-            name: Kosten (ca.)
-          - type: tile
-            entity: sensor.haus_current_electricity_price
-            name: Strompreis
-          - type: tile
-            entity: sensor.heat_pump_pv_surplus_status
-            name: PV-Steuerung
-            icon: mdi:solar-power-variant
-          - type: heading
-            heading: Status
-            icon: mdi:heat-pump
-          - type: tile
-            entity: sensor.wp_betriebszustand
-            name: Betrieb
-          - type: tile
-            entity: binary_sensor.wp_verdichter_laeuft
-            name: Verdichter
-            icon: mdi:fan
-          - type: tile
-            entity: sensor.boiler_hpcompspd
-            name: Verdichter-Drehzahl
-          - type: tile
-            entity: sensor.boiler_hpcurrpower
-            name: Stromaufnahme
-            icon: mdi:flash
-          - type: tile
-            entity: sensor.boiler_hppower
-            name: Heizleistung
-            icon: mdi:fire
-          - type: tile
-            entity: sensor.wp_cop_aktuell
-            name: COP aktuell
-          - type: heading
-            heading: Temperaturen
-            icon: mdi:thermometer
-          - type: tile
-            entity: sensor.boiler_outdoortemp
-            name: Außen
-            icon: mdi:sun-thermometer-outline
-          - type: tile
-            entity: sensor.thermostat_hc1_targetflowtemp
-            name: Vorlauf Soll
-            icon: mdi:thermometer-chevron-up
-          - type: tile
-            entity: sensor.boiler_curflowtemp
-            name: Vorlauf
-            icon: mdi:thermometer-chevron-up
-          - type: tile
-            entity: sensor.boiler_rettemp
-            name: Rücklauf
-            icon: mdi:thermometer-chevron-down
-          - type: tile
-            entity: sensor.wp_spreizung
-            name: Spreizung
-          - type: heading
-            heading: Warmwasserspeicher
-            icon: mdi:water-boiler
-          - type: tile
-            entity: sensor.boiler_wwcurtemp2
-            name: Speicher (TW1)
-          - type: tile
-            entity: sensor.boiler_wwcurtemp
-            name: Intern
-          - type: tile
-            entity: sensor.boiler_wwsettemp
-            name: Soll aktuell
-          - type: tile
-            entity: binary_sensor.boiler_wwcharging
-            name: Ladung aktiv
-          - type: tile
-            entity: binary_sensor.boiler_wwtempok
-            name: Temperatur ok
-          - type: tile
-            entity: binary_sensor.boiler_ww3wayvalve
-            name: 3-Wege-Ventil WW
-
   # ───────────────────────────── Anlagenschema ─────────────────────────────
   # Grafik: www/waermepumpe/schema.svg (1800×1060). Positionen in %: left = x/18, top = y/10,6.
   # Schriftgröße der Wertefelder wächst mit der Bildbreite (Bild ≈ 100vw − Seitenleiste).
@@ -408,6 +238,176 @@ views:
                 entity: binary_sensor.boiler_hpin1
                 prefix: "Peak (EVU-Sperre) "
                 style: {left: 85.000%, top: 90.566%, font-size: "clamp(8px, calc((100vw - 270px) * 0.0105), 16px)", padding: 0, height: "1.6em", display: flex, align-items: center, overflow: hidden, border-radius: 10px, background: "var(--card-background-color)", color: "var(--primary-text-color)", border: "3px solid #e0533d", font-weight: 700, white-space: nowrap}
+
+  # ───────────────────────────── Übersicht ─────────────────────────────
+  - title: Übersicht
+    path: uebersicht
+    icon: mdi:heat-pump
+    type: sections
+    max_columns: 3
+    sections:
+      # Linke Seite (2 Spalten breit): Thermostate nebeneinander, darunter die 24-h-Verläufe
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Heizkreise
+            icon: mdi:radiator
+          - type: thermostat
+            entity: climate.thermostat_hc1
+            name: HK1 Heizkörper
+            grid_options:
+              columns: 12
+          - type: thermostat
+            entity: climate.thermostat_hc2
+            name: HK2 Fußboden
+            grid_options:
+              columns: 12
+          - type: heading
+            heading: Verlauf 24 h
+            icon: mdi:chart-line
+          # HK1 ist ungemischt: Vorlauf = Vorlauf hinter dem Puffer (curflowtemp).
+          # Rücklauf = gemeinsamer Rücklauf beider Heizkreise (rettemp);
+          # für HK2 gibt es keinen eigenen Rücklauffühler.
+          - type: history-graph
+            title: Temperaturen
+            hours_to_show: 24
+            grid_options:
+              columns: full
+            entities:
+              - entity: sensor.boiler_outdoortemp
+                name: Außen
+              - entity: sensor.boiler_curflowtemp
+                name: Vorlauf HK1
+              - entity: sensor.mixer_hc2_flowtemphc
+                name: Vorlauf HK2
+              - entity: sensor.boiler_rettemp
+                name: Rücklauf HK1 + HK2
+              - entity: sensor.boiler_wwcurtemp2
+                name: Warmwasser
+          - type: history-graph
+            title: Leistung
+            hours_to_show: 24
+            grid_options:
+              columns: full
+            entities:
+              - entity: sensor.boiler_hpcurrpower
+                name: Stromaufnahme
+              - entity: sensor.wp_heizleistung
+                name: Heizleistung
+          - type: history-graph
+            title: Betrieb
+            hours_to_show: 24
+            grid_options:
+              columns: full
+            entities:
+              - entity: binary_sensor.wp_verdichter_laeuft
+                name: Verdichter
+              - entity: binary_sensor.wp_heizen
+                name: Heizen
+              - entity: binary_sensor.wp_warmwasser
+                name: Warmwasser
+              - entity: binary_sensor.wp_abtauen
+                name: Abtauen
+              - entity: binary_sensor.wp_aus
+                name: Aus
+              - entity: binary_sensor.wp_verdichter_alarm
+                name: Alarm
+
+      # Rechte Seite: Heute, Status, Temperaturen
+      - type: grid
+        cards:
+          - type: heading
+            heading: Heute
+            icon: mdi:calendar-today
+          - type: tile
+            entity: sensor.wpconstotal24_2
+            name: Strom
+            icon: mdi:flash
+          - type: tile
+            entity: sensor.wpsupptotal24
+            name: Wärme
+            icon: mdi:fire
+          - type: tile
+            entity: sensor.wp_cop_heute
+            name: COP heute
+          - type: tile
+            entity: sensor.wp_stromkosten_heute
+            name: Kosten (ca.)
+          - type: tile
+            entity: sensor.haus_current_electricity_price
+            name: Strompreis
+          - type: tile
+            entity: sensor.heat_pump_pv_surplus_status
+            name: PV-Steuerung
+            icon: mdi:solar-power-variant
+          - type: heading
+            heading: Status
+            icon: mdi:heat-pump
+          - type: tile
+            entity: sensor.wp_betriebszustand
+            name: Betrieb
+          - type: tile
+            entity: binary_sensor.wp_verdichter_laeuft
+            name: Verdichter
+            icon: mdi:fan
+          - type: tile
+            entity: sensor.boiler_hpcompspd
+            name: Verdichter-Drehzahl
+          - type: tile
+            entity: sensor.boiler_hpcurrpower
+            name: Stromaufnahme
+            icon: mdi:flash
+          - type: tile
+            entity: sensor.boiler_hppower
+            name: Heizleistung
+            icon: mdi:fire
+          - type: tile
+            entity: sensor.wp_cop_aktuell
+            name: COP aktuell
+          - type: heading
+            heading: Temperaturen
+            icon: mdi:thermometer
+          - type: tile
+            entity: sensor.boiler_outdoortemp
+            name: Außen
+            icon: mdi:sun-thermometer-outline
+          - type: tile
+            entity: sensor.thermostat_hc1_targetflowtemp
+            name: Vorlauf Soll
+            icon: mdi:thermometer-chevron-up
+          - type: tile
+            entity: sensor.boiler_curflowtemp
+            name: Vorlauf
+            icon: mdi:thermometer-chevron-up
+          - type: tile
+            entity: sensor.boiler_rettemp
+            name: Rücklauf
+            icon: mdi:thermometer-chevron-down
+          - type: tile
+            entity: sensor.wp_spreizung
+            name: Spreizung
+          - type: heading
+            heading: Warmwasserspeicher
+            icon: mdi:water-boiler
+          - type: tile
+            entity: sensor.boiler_wwcurtemp2
+            name: Speicher (TW1)
+          - type: tile
+            entity: sensor.boiler_wwcurtemp
+            name: Intern
+          - type: tile
+            entity: sensor.boiler_wwsettemp
+            name: Soll aktuell
+          - type: tile
+            entity: binary_sensor.boiler_wwcharging
+            name: Ladung aktiv
+          - type: tile
+            entity: binary_sensor.boiler_wwtempok
+            name: Temperatur ok
+          - type: tile
+            entity: binary_sensor.boiler_ww3wayvalve
+            name: 3-Wege-Ventil WW
 
   # Deaktiviert (zum Aktivieren die Kommentarzeichen „# “ vor den folgenden Zeilen entfernen):
 #   # ───────────────────────────── Warmwasser ─────────────────────────────

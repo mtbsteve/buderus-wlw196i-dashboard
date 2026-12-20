@@ -10,8 +10,8 @@ Die Daten kommen über [EMS-ESP](https://emsesp.org) per MQTT in Home Assistant.
 
 | Ansicht | Inhalt |
 |---|---|
-| **Übersicht** | Links: Thermostate HK1/HK2 nebeneinander, darunter 24-h-Verläufe (Temperaturen: Außen, Vorlauf HK1/HK2, Rücklauf, Warmwasser; Leistung: Stromaufnahme und Heizleistung; Betrieb mit je einer Zeile für Verdichter, Heizen, Warmwasser, Abtauen, Aus und Alarm). Rechts: Heute, Status, Temperaturen, Warmwasserspeicher |
 | **Anlage** | Animiertes Anlagenschema, siehe unten |
+| **Übersicht** | Links: Thermostate HK1/HK2 nebeneinander, darunter 24-h-Verläufe (Temperaturen: Außen, Vorlauf HK1/HK2, Rücklauf, Warmwasser; Leistung: Stromaufnahme und Heizleistung; Betrieb mit je einer Zeile für Verdichter, Heizen, Warmwasser, Abtauen, Aus und Alarm). Rechts: Heute, Status, Temperaturen, Warmwasserspeicher |
 | **Energie** | JAZ, Tages-COP, Strom und Wärme pro Tag und Monat (Statistik-Diagramme) |
 | **Technik** | Kältekreis-Temperaturen und -Drücke, Verdichter, Hydraulik, Mischer HK2, Zusatzheizer, Fehlercodes |
 | **PV & Preis** | PV-Überschuss-Steuerung und Tibber-Strompreis |
